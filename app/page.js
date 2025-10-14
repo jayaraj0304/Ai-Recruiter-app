@@ -14,11 +14,16 @@ import {
   ClipboardCheck,
   Share2,
   BarChart3,
+  Moon,
+  Sun,
 } from "lucide-react";
+import Footer from "@/components/ui/footer";
+import { useTheme } from "@/app/provider";
 
 export default function Home() {
   const router = useRouter();
   const [user, setUser] = useState(null);
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -31,36 +36,93 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-indigo-50">
+    <div className={`min-h-screen transition-colors duration-300 ${
+      isDark 
+        ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white' 
+        : 'bg-gradient-to-br from-white via-blue-50 to-indigo-50 text-gray-900'
+    }`}>
       {/* Header */}
-      <header className="w-full px-6 py-4 flex items-center justify-between shadow-sm bg-white sticky top-0 z-50">
+      <header className={`w-full px-6 py-4 flex items-center justify-between sticky top-0 z-50 transition-colors duration-300 ${
+        isDark 
+          ? 'bg-gray-900 border-b border-gray-700 shadow-lg' 
+          : 'bg-white shadow-sm'
+      }`}>
         <div className="flex items-center">
-          <Image src="/logo.png" alt="Logo" width={140} height={32} />
+          <Image 
+            src="/logo.png" 
+            alt="Logo" 
+            width={140} 
+            height={32} 
+            className={isDark ? 'filter invert' : ''}
+          />
         </div>
-        <nav className="hidden md:flex gap-6 text-sm text-gray-600 font-medium">
-          <a href="#features" className="hover:text-blue-600">Features</a>
-          <a href="#how-it-works" className="hover:text-blue-600">How It Works</a>
-          <a href="#pricing" className="hover:text-blue-600">Pricing</a>
+        <nav className="hidden md:flex gap-6 text-sm font-medium">
+          <a 
+            href="#features" 
+            className={`hover:text-blue-600 transition-colors ${
+              isDark ? 'text-gray-300' : 'text-gray-600'
+            }`}
+          >
+            Features
+          </a>
+          <a 
+            href="#how-it-works" 
+            className={`hover:text-blue-600 transition-colors ${
+              isDark ? 'text-gray-300' : 'text-gray-600'
+            }`}
+          >
+            How It Works
+          </a>
+          <a 
+            href="#pricing" 
+            className={`hover:text-blue-600 transition-colors ${
+              isDark ? 'text-gray-300' : 'text-gray-600'
+            }`}
+          >
+            Pricing
+          </a>
         </nav>
-        <Button onClick={handleDashboardClick} className="bg-blue-600 hover:bg-blue-700 text-white px-5">
-          Dashboard
-        </Button>
+        <div className="flex items-center gap-4">
+
+          <button
+            onClick={toggleTheme}
+            className={`p-2 rounded-lg transition-all duration-300 ${
+              isDark 
+                ? 'bg-gray-700 text-yellow-300 hover:bg-gray-600' 
+                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+            }`}
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
+          
+          <Button 
+            onClick={handleDashboardClick} 
+            className="bg-blue-600 hover:bg-blue-700 text-white px-5 transition-colors"
+          >
+            Dashboard
+          </Button>
+        </div>
       </header>
 
-      {/* Hero */}
+      {/* Hero Section */}
       <section className="px-4 sm:px-8 py-20 text-center">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-5 py-2 bg-white border border-blue-200 text-blue-600 rounded-full shadow-sm mb-4"
+          className={`inline-flex items-center gap-2 px-5 py-2 rounded-full shadow-sm mb-4 transition-colors ${
+            isDark
+              ? 'bg-gray-800 border border-blue-800 text-blue-400'
+              : 'bg-white border border-blue-200 text-blue-600'
+          }`}
         >
           <Sparkles className="w-5 h-5" />
           AI Recruitment Platform
         </motion.div>
 
         <motion.h1
-          className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900"
+          className="text-4xl sm:text-5xl font-extrabold tracking-tight"
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.6 }}
@@ -69,7 +131,9 @@ export default function Home() {
         </motion.h1>
 
         <motion.p
-          className="max-w-2xl mx-auto mt-4 text-lg text-gray-600"
+          className={`max-w-2xl mx-auto mt-4 text-lg transition-colors ${
+            isDark ? 'text-gray-300' : 'text-gray-600'
+          }`}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
@@ -85,18 +149,32 @@ export default function Home() {
         >
           <Button
             size="lg"
-            className="bg-blue-600 hover:bg-blue-700 text-white"
+            className="bg-blue-600 hover:bg-blue-700 text-white transition-colors"
             onClick={handleDashboardClick}
           >
             Create Interview <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
-          <Button variant="outline">Watch Demo</Button>
+          <Button 
+            variant="outline"
+            className={isDark ? 'border-gray-600 text-white hover:bg-gray-800' : ''}
+          >
+            Watch Demo
+          </Button>
         </motion.div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="px-4 sm:px-8 py-20 bg-white">
-        <h2 className="text-3xl font-bold text-center mb-12">Platform Features</h2>
+      {/* Features Section */}
+      <section 
+        id="features" 
+        className={`px-4 sm:px-8 py-20 transition-colors duration-300 ${
+          isDark ? 'bg-gray-900' : 'bg-white'
+        }`}
+      >
+        <h2 className={`text-3xl font-bold text-center mb-12 transition-colors ${
+          isDark ? 'text-white' : 'text-gray-900'
+        }`}>
+          Platform Features
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {[
             {
@@ -117,25 +195,52 @@ export default function Home() {
           ].map((feature, index) => (
             <motion.div
               key={index}
-              className="bg-white p-6 rounded-xl shadow-md border hover:shadow-lg transition-all"
+              className={`p-6 rounded-xl shadow-md border transition-all duration-300 hover:shadow-lg ${
+                isDark 
+                  ? 'bg-gray-800 border-gray-700 hover:border-gray-600' 
+                  : 'bg-white border-gray-200 hover:border-gray-300'
+              }`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-blue-50 rounded-full">{feature.icon}</div>
-                <h3 className="text-lg font-semibold text-gray-800">{feature.title}</h3>
+                <div className={`p-3 rounded-full transition-colors ${
+                  isDark ? 'bg-gray-700' : 'bg-blue-50'
+                }`}>
+                  {feature.icon}
+                </div>
+                <h3 className={`text-lg font-semibold transition-colors ${
+                  isDark ? 'text-white' : 'text-gray-800'
+                }`}>
+                  {feature.title}
+                </h3>
               </div>
-              <p className="text-gray-600">{feature.description}</p>
+              <p className={`transition-colors ${
+                isDark ? 'text-gray-300' : 'text-gray-600'
+              }`}>
+                {feature.description}
+              </p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* How It Works */}
-      <section id="how-it-works" className="px-4 sm:px-8 py-20 bg-gradient-to-tr from-indigo-50 to-blue-100">
-        <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
+      {/* How It Works Section */}
+      <section 
+        id="how-it-works" 
+        className={`px-4 sm:px-8 py-20 transition-colors duration-300 ${
+          isDark 
+            ? 'bg-gradient-to-tr from-gray-800 via-gray-900 to-gray-800' 
+            : 'bg-gradient-to-tr from-indigo-50 to-blue-100'
+        }`}
+      >
+        <h2 className={`text-3xl font-bold text-center mb-12 transition-colors ${
+          isDark ? 'text-white' : 'text-gray-900'
+        }`}>
+          How It Works
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {[
             {
@@ -156,74 +261,40 @@ export default function Home() {
           ].map((step, index) => (
             <motion.div
               key={index}
-              className="bg-white p-6 rounded-xl shadow-md border hover:shadow-lg transition-all"
+              className={`p-6 rounded-xl shadow-md border transition-all duration-300 hover:shadow-lg ${
+                isDark 
+                  ? 'bg-gray-800 border-gray-700 hover:border-gray-600' 
+                  : 'bg-white border-gray-200 hover:border-gray-300'
+              }`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-white border rounded-full">{step.icon}</div>
-                <h3 className="text-lg font-semibold text-gray-800">{step.title}</h3>
+                <div className={`p-3 border rounded-full transition-colors ${
+                  isDark ? 'bg-gray-700 border-gray-600' : 'bg-white border-gray-200'
+                }`}>
+                  {step.icon}
+                </div>
+                <h3 className={`text-lg font-semibold transition-colors ${
+                  isDark ? 'text-white' : 'text-gray-800'
+                }`}>
+                  {step.title}
+                </h3>
               </div>
-              <p className="text-gray-600">{step.description}</p>
+              <p className={`transition-colors ${
+                isDark ? 'text-gray-300' : 'text-gray-600'
+              }`}>
+                {step.description}
+              </p>
             </motion.div>
           ))}
         </div>
       </section>
+
       {/* Footer */}
-<footer className="bg-white border-t mt-20">
-  <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-gray-600">
-    {/* Logo and Description */}
-    <div className="space-y-4">
-      <Image src="/logo.png" alt="Logo" width={140} height={40} />
-      <p className="text-sm">
-        AI-powered interview automation platform for recruiters to hire smarter and faster.
-      </p>
-    </div>
-
-    {/* Quick Links */}
-    <div>
-      <h4 className="text-gray-900 font-semibold mb-4">Quick Links</h4>
-      <ul className="space-y-2 text-sm">
-        <li><a href="#features" className="hover:text-blue-600">Features</a></li>
-        <li><a href="#how-it-works" className="hover:text-blue-600">How It Works</a></li>
-        <li><a href="#pricing" className="hover:text-blue-600">Pricing</a></li>
-      </ul>
-    </div>
-
-    {/* Resources */}
-    <div>
-      <h4 className="text-gray-900 font-semibold mb-4">Resources</h4>
-      <ul className="space-y-2 text-sm">
-        <li><a href="#" className="hover:text-blue-600">Documentation</a></li>
-        <li><a href="#" className="hover:text-blue-600">Support</a></li>
-        <li><a href="#" className="hover:text-blue-600">Terms & Privacy</a></li>
-      </ul>
-    </div>
-
-    {/* Contact */}
-    <div>
-      <h4 className="text-gray-900 font-semibold mb-4">Contact</h4>
-      <p className="text-sm mb-1">Created by Jayaraj Thamatam</p>
-      <a
-        href="mailto:jayarajthamatam123@gmail.com"
-        className="flex items-center gap-2 text-blue-600 hover:underline text-sm"
-      >
-        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016.618 4H3.382a2 2 0 00-1.379 1.884z" />
-          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-        </svg>
-        jayarajthamatam123@gmail.com
-      </a>
-    </div>
-  </div>
-
-  <div className="text-center text-sm text-gray-400 border-t py-4">
-    &copy; {new Date().getFullYear()} AIcruiter. All rights reserved.
-  </div>
-</footer>
-
+      <Footer isDark={isDark} />
     </div>
   );
 }
