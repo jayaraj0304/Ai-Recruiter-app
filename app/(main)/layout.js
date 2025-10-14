@@ -1,18 +1,16 @@
+// app/dashboard/layout.js
 import React from 'react'
-import DashboardProvider from './providerr'
-import Provider from '../provider'
+import DashboardProvider from './providerr' // This should NOT contain Provider
 
-function DashboardLayout({children}){
+function DashboardLayout({ children }){
     return (
         <div className='bg-secondary'>
             <DashboardProvider>
                 <div className='p-10'>
-                <Provider>
-                {children}
-                </Provider>
+                    {children} {/* ❌ Remove the Provider wrapper from here */}
                 </div>
-                </DashboardProvider>
-                </div>
+            </DashboardProvider>
+        </div>
     )
 }
 export default DashboardLayout
