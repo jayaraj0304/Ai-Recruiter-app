@@ -186,3 +186,43 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  /* Any default styles for dark mode */
+  body {
+    background-color: #121212;
+    color: white;
+  }
+
+  .navbar {
+    background-color: #333;
+  }
+
+  .sidebar {
+    background-color: #333;
+  }
+}
+
+
+.dark {
+  background-color: #121212;
+  color: white;
+}
+
+
+.dark .button {
+  background-color: #333;
+  color: white;
+}
+
+@layer utilities {
+  .transition-colors {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+  
+  .filter-invert {
+    filter: invert(1);
+  }
+}
