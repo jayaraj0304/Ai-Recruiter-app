@@ -14,6 +14,7 @@ import {
   ClipboardCheck,
   Share2,
   BarChart3,
+  Mail,
 } from "lucide-react";
 import { MobileNav } from "@/components/ui/mobile-nav";
 
@@ -32,11 +33,11 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-white via-blue-50 to-indigo-50">
+    <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-white via-blue-50 to-indigo-50 relative">
       {/* Header */}
-      <header className="w-full px-4 sm:px-6 py-4 flex items-center justify-between shadow-sm bg-white sticky top-0 z-50">
+      <header className="w-full px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-sm bg-white/95 backdrop-blur-sm sticky top-0 z-50 transition-all duration-200">
         <div className="flex items-center">
-          <Image src="/logo.png" alt="Logo" width={140} height={32} className="w-32 md:w-40 h-auto" priority />
+          <Image src="/logo.png" alt="Logo" width={140} height={32} className="w-28 sm:w-32 md:w-40 h-auto" priority />
         </div>
         <nav className="hidden md:flex gap-6 text-sm text-gray-600 font-medium">
           <a href="#features" className="hover:text-blue-600">Features</a>
@@ -52,12 +53,12 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="px-4 sm:px-8 py-12 sm:py-20 text-center">
+      <section className="px-3 sm:px-8 py-8 sm:py-12 md:py-20 text-center">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 bg-white border border-blue-200 text-blue-600 rounded-full shadow-sm mb-4 text-sm sm:text-base"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2 bg-white border border-blue-200 text-blue-600 rounded-full shadow-sm mb-3 sm:mb-4 text-xs sm:text-sm md:text-base"
         >
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
           AI Recruitment Platform
@@ -99,9 +100,9 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section id="features" className="px-4 sm:px-8 py-12 sm:py-20 bg-white">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-12">Platform Features</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+      <section id="features" className="px-3 sm:px-8 py-10 sm:py-16 md:py-20 bg-white">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 md:mb-12">Platform Features</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto px-2 sm:px-4">
           {[
             {
               title: "AI-Powered Matching",
@@ -176,15 +177,15 @@ export default function Home() {
         </div>
       </section>
       {/* Footer */}
-<footer className="bg-white border-t mt-12 sm:mt-20">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-gray-600">
-    {/* Logo and Description */}
-    <div className="space-y-4">
-      <Image src="/logo.png" alt="Logo" width={120} height={32} className="w-32 sm:w-36" />
-      <p className="text-sm">
-        AI-powered interview automation platform for recruiters to hire smarter and faster.
-      </p>
-    </div>
+      <footer className="bg-white border-t mt-12 sm:mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-gray-600">
+          {/* Logo and Description */}
+          <div className="space-y-4">
+            <Image src="/logo.png" alt="Logo" width={120} height={32} className="w-32 sm:w-36" priority />
+            <p className="text-sm">
+              AI-powered interview automation platform for recruiters to hire smarter and faster.
+            </p>
+          </div>
 
     {/* Quick Links */}
     <div>
@@ -214,11 +215,8 @@ export default function Home() {
         href="mailto:jayarajthamatam123@gmail.com"
         className="flex items-center gap-2 text-blue-600 hover:underline text-sm break-all"
       >
-        <svg className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016.618 4H3.382a2 2 0 00-1.379 1.884z" />
-          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-        </svg>
-        <span>jayarajthamatam123@gmail.com</span>
+        <Mail className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+        <span className="hover:underline transition-colors">jayarajthamatam123@gmail.com</span>
       </a>
     </div>
   </div>
