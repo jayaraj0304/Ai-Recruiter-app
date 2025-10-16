@@ -32,7 +32,7 @@ function AllInterview() {
 
   return (
     <div className={`my-5 px-2 sm:px-4 md:px-8 transition-colors duration-300 ${
-      isDark ? 'bg-gray-900 min-h-screen' : 'bg-white'
+      isDark ? 'min-h-screen' : 'bg-white'
     }`}>
       <h2 className={`font-bold text-2xl mb-4 text-center sm:text-left transition-colors ${
         isDark ? 'text-white' : 'text-gray-900'

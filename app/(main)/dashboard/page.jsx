@@ -10,7 +10,7 @@ function Dashboard() {
   
   return (
     <div className={`min-h-screen transition-colors duration-300 ${
-      isDark ? 'bg-gray-900' : 'bg-gray-50'
+      isDark ? '' : 'bg-gray-50'
     }`}>
       {/*<WelcomeContainer />*/}
       <h2 className={`my-3 font-bold text-2xl transition-colors ${

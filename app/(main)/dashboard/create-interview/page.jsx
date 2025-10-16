@@ -47,7 +47,7 @@ function CreateInterview() {
 
   return (
     <div className={`mt-10 px-10 md:px-24 lg:px-44 xl:px-56 min-h-screen transition-colors duration-300 ${
-      isDark ? 'bg-gray-900' : 'bg-white'
+      isDark ? '' : 'bg-white'
     }`}>
       <div className='flex gap-5 items-center'>
         <ArrowLeft 

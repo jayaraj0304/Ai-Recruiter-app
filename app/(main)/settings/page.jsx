@@ -47,7 +47,7 @@ export default function Settings() {
 
   return (
     <div className={`min-h-screen py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${
-      isDark ? 'bg-gray-900' : 'bg-gray-50'
+      isDark ? '' : 'bg-gray-50'
     }`}>
       <div className={`max-w-4xl mx-auto p-8 rounded-xl shadow-md transition-colors ${
         isDark ? 'bg-gray-800 border border-gray-700' : 'bg-white'

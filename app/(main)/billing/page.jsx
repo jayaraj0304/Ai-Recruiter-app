@@ -243,7 +243,7 @@ export default function Billing() {
 
       <div className={`min-h-screen py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${
         isDark 
-          ? 'bg-gradient-to-b from-gray-900 to-gray-800' 
+          ? 'bg-gradient-to-b to-gray-800' 
           : 'bg-gradient-to-b from-gray-50 to-gray-100'
       }`}>
         <div className="max-w-7xl mx-auto">
