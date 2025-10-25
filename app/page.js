@@ -30,6 +30,45 @@ export default function Home() {
     router.push(user ? "/dashboard" : "/auth");
   };
 
+  // Smooth-scroll handler for hash links (Features, How It Works, Pricing)
+  const handleHashClick = (e) => {
+    const href = e?.currentTarget?.getAttribute?.("href");
+    if (!href || !href.startsWith("#")) return;
+    const id = href.slice(1);
+
+    // If we're not on the home page, navigate to home with the hash
+    if (typeof window !== "undefined" && window.location.pathname !== "/") {
+      e.preventDefault();
+      // navigate to homepage with hash so Next will load the section
+      window.location.href = `/#${id}`;
+      return;
+    }
+
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      // focus the section for accessibility after scrolling
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        el.setAttribute("tabindex", "-1");
+        el.focus({ preventScroll: true });
+      } catch (err) {
+        // ignore
+      }
+    }
+
+    // brief click feedback on the clicked link
+    try {
+      const target = e.currentTarget;
+      target.classList.add("transform", "scale-105", "text-blue-600");
+      setTimeout(() => {
+        target.classList.remove("transform", "scale-105", "text-blue-600");
+      }, 500);
+    } catch (err) {
+      // ignore
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-indigo-50">
       {/* Header */}
@@ -38,9 +77,9 @@ export default function Home() {
           <Image src="/logo.png" alt="Logo" width={140} height={32} />
         </div>
         <nav className="hidden md:flex gap-6 text-sm text-gray-600 font-medium">
-          <a href="#features" className="hover:text-blue-600">Features</a>
-          <a href="#how-it-works" className="hover:text-blue-600">How It Works</a>
-          <a href="#pricing" className="hover:text-blue-600">Pricing</a>
+          <a href="#features" onClick={handleHashClick} className="hover:text-blue-600">Features</a>
+          <a href="#how-it-works" onClick={handleHashClick} className="hover:text-blue-600">How It Works</a>
+          <a href="#pricing" onClick={handleHashClick} className="hover:text-blue-600">Pricing</a>
         </nav>
         <Button onClick={handleDashboardClick} className="bg-blue-600 hover:bg-blue-700 text-white px-5">
           Dashboard
@@ -186,9 +225,9 @@ export default function Home() {
     <div>
       <h4 className="text-gray-900 font-semibold mb-4">Quick Links</h4>
       <ul className="space-y-2 text-sm">
-        <li><a href="#features" className="hover:text-blue-600">Features</a></li>
-        <li><a href="#how-it-works" className="hover:text-blue-600">How It Works</a></li>
-        <li><a href="#pricing" className="hover:text-blue-600">Pricing</a></li>
+  <li><a href="#features" onClick={handleHashClick} className="hover:text-blue-600">Features</a></li>
+  <li><a href="#how-it-works" onClick={handleHashClick} className="hover:text-blue-600">How It Works</a></li>
+  <li><a href="#pricing" onClick={handleHashClick} className="hover:text-blue-600">Pricing</a></li>
       </ul>
     </div>
 
